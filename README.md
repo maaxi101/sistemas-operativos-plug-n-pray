@@ -4,8 +4,6 @@ Simulación distribuida de un sistema operativo, escrita en C. Seis procesos ind
 
 Trabajo práctico cuatrimestral de Sistemas Operativos (UTN FRBA, 1C 2026), aprobado. Grupo "Plug & Pray", 5 personas. Este repo es un fork del [repo original](https://github.com/valenbisio/sistemas-operativos-plug-n-pray).
 
-<!-- ![Diagrama de módulos](docs/modulos.png) -->
-
 ## Qué hice yo
 
 **Kernel Memory, en conjunto con Valentín Bisio** (programamos juntos, por lo que muchos de esos commits figuran a su nombre):
@@ -20,6 +18,21 @@ Trabajo práctico cuatrimestral de Sistemas Operativos (UTN FRBA, 1C 2026), apro
 - **Módulo IO:** primera versión y operaciones `SLEEP`, `STDIN` y `STDOUT`.
 - **Herencia de prioridades en los mutex:** si un proceso prioritario espera un recurso tomado por otro de menor prioridad, el dueño hereda esa prioridad hasta liberarlo.
 - **Planificación:** correcciones y pruebas de FIFO y Round Robin.
+
+## Cómo se conectan los módulos
+
+```mermaid
+flowchart LR
+    IO[io] --> KS[kernel_scheduler]
+    CPU[cpu] --> KS
+    CPU --> KM[kernel_memory]
+    CPU --> MS[memory_stick]
+    KS --> KM
+    MS --> KM
+    SW[swap] --> KM
+```
+
+Cada flecha es una conexión TCP: sale del módulo que la inicia.
 
 ## Módulos
 
